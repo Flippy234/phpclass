@@ -5,20 +5,28 @@ header{
     float: left;
     font-family: Cambria, serif;
     text-align: center;
-    background-color: red;
 }
 
 nav{
     width: 20%;
     float: left;
-    background-color: blue;
 }
 
 main{
     width: 60%;
     float: left;
     font-size: large;
-    background-color: orange;
+}
+
+main img{
+    width: 250px;
+    display: block;
+    margin: 0 auto;
+}
+
+main p{
+    margin-top: 30px;
+    text-indent: 25px;
 }
 
 footer{
@@ -28,4 +36,39 @@ footer{
     font-weight: bold;
     text-align: center;
     background-color: aqua;
+}
+
+/* Website Navigation Style */
+ul{
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    width: 200px;
+    background-color: lightblue;
+}
+
+ul a{
+    display: block;
+    color: black;
+    padding: 8px 0 8px 16px;
+    text-decoration: none;
+}
+
+/* Navigation Hover Style */
+li a:hover{
+    background-color: #555555;
+    color: lightblue;
+}
+
+ul{
+    border: 1px solid;
+}
+
+li{
+    text-align: center;
+    border-bottom: 1px solid;
+}
+
+li:last-child{
+    border-bottom:none;
 }
