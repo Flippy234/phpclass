@@ -1,0 +1,31 @@
+/* Website Style */
+
+header{
+    width: 100%;
+    float: left;
+    font-family: Cambria, serif;
+    text-align: center;
+    background-color: red;
+}
+
+nav{
+    width: 20%;
+    float: left;
+    background-color: blue;
+}
+
+main{
+    width: 60%;
+    float: left;
+    font-size: large;
+    background-color: orange;
+}
+
+footer{
+    width: 100%;
+    float: left;
+    font-size: small;
+    font-weight: bold;
+    text-align: center;
+    background-color: aqua;
+}
