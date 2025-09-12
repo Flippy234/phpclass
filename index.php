@@ -6,19 +6,14 @@
           content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Tyler's Website</title>
-    <link rel="stylesheet" type="text/css" href="css/base.css">
+    <link rel="stylesheet" type="text/css" href="/css/base.css">
 </head>
 <body>
 <header>
-    <h1>PHP Class - Tyler's Website</h1>
+    <?php include 'includes/header.php'; ?>
 </header>
 <nav>
-    <ul>
-        <li><a href="/">Homepage</a></li>
-        <li><a href="#">Loops</a></li>
-        <li><a href="#">Countdown</a></li>
-        <li><a href ="#">Other</a></li>
-    </ul>
+    <?php include 'includes/nav.php'; ?>
 </nav>
 <main>
     <img alt="image of Tyler" src="images/tyler.jpg">
@@ -28,7 +23,9 @@
     </p>
 </main>
 <footer>
-    <p>&copy; 2025 TylerHanson.com</p>
+    <?php include 'includes/footer.php'; ?>
 </footer>
 </body>
+
+
 </html>
