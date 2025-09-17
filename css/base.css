@@ -17,6 +17,7 @@ main{
     float: left;
     font-size: large;
     text-align: center;
+    min-height: 700px;
 }
 
 main img{
@@ -29,6 +30,26 @@ main p{
     margin-top: 30px;
     text-indent: 25px;
 }
+.marquee-container {
+    width: 50%;
+}
+.marquee-text {
+    display: inline-flex;
+    white-space: nowrap;
+    padding-left: 45%;
+    text-overflow: ellipsis;
+    animation: scroll-left 8s linear infinite;
+    font-size: x-large;
+}
+
+@keyframes scroll-left {
+    0% {
+        transform: translateX(0%);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
+}
 
 footer{
     width: 100%;
@@ -36,7 +57,7 @@ footer{
     font-size: small;
     font-weight: bold;
     text-align: center;
-    background-color: aqua;
+    background-color: seagreen;
 }
 
 /* Website Navigation Style */
