@@ -94,3 +94,39 @@ li{
 li:last-child{
     border-bottom:none;
 }
+
+.dice-container{
+    display: inline-block;
+    padding: 50px;
+    background: lightseagreen;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.dice {
+    width: 250px;
+    height: 250px;
+    margin: 15px;
+    border-radius: 5px;
+    padding-top: 30px;
+}
+
+.dice-img {
+    border-radius: 20px;
+    width: 80px;
+    height: 80px;
+    padding: 8px;
+}
+h3.result{
+    font-size: 3em;
+    margin-top: 50px;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: large;
+    background-color: cadetblue;
+    color: #fff;
+    border: black 2px solid;
+    border-radius: 15px;
+}

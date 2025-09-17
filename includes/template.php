@@ -10,16 +10,16 @@
 </head>
 <body>
 <header>
-    <?php include 'includes/header.php'; ?>
+    <?php include '../includes/header.php'; ?>
 </header>
 <nav>
-    <?php include 'includes/nav.php'; ?>
+    <?php include '../includes/nav.php'; ?>
 </nav>
 <main>
 
 </main>
 <footer>
-    <?php include 'includes/footer.php'; ?>
+    <?php include '../includes/footer.php'; ?>
 </footer>
 </body>
 
