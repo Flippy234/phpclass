@@ -20,10 +20,14 @@ if (!empty($_POST["txtFirstName"]) && !empty($_POST["txtLastName"]) &&
     $txtZip = $_POST["txtZip"];
     $txtPassword = $_POST["txtPassword"];
 
+    $hashedPassword = password_hash($txtPassword, PASSWORD_DEFAULT);
+
     try {
         $sql = mysqli_prepare($con, "insert into customerlist (FirstName, LastName, PhoneNumber, Email, Address, City, State, Zip, Password) VALUES (?,?,?,?,?,?,?,?,?)");
         mysqli_stmt_bind_param($sql, "sssssssss", $txtFirstName, $txtLastName, $txtPhoneNumber, $txtEmail, $txtAddress, $txtCity, $txtState, $txtZip, $txtPassword);
         mysqli_stmt_execute($sql);
+
+        header("Location:index.php");
 
     } catch (mysqli_sql_exception $ex) {
         echo "Error: " . $ex;

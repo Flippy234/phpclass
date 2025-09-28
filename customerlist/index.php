@@ -23,6 +23,16 @@
             width: 100px;
             border: 1px solid #ccc;
         }
+        .create{
+            font-size: 50px;
+            border: 4px solid #ccc;
+            font-style: normal;
+            text-decoration: none;
+        }
+        .createuser{
+            margin: 350px 0;
+        }
+
     </style>
     <link rel="stylesheet" type="text/css" href="/css/base.css">
 </head>
@@ -89,7 +99,9 @@
         ?>
 
     </table>
-    <a href="customeradd.php">Create Account</a>
+    <div class="createuser">
+    <a class="create" href="customeradd.php">Create Account</a>
+    </div>
 
 </main>
 <footer>
