@@ -1,46 +1,34 @@
 <?php
-//mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
-//if(isset($_POST['submit']))
+
 include '../includes/db.php';
-    if (!empty($_POST["txtFirstName"])) {
-        if (!empty($_POST["txtLastName"])) {
-            if (!empty($_POST["txtPhone"])) {
-                if (!empty($_POST["txtEmail"])) {
-                    $txtFirstName = $_POST["txtFirstName"];
-                    $txtLastName = $_POST["txtLastName"];
-                    $txtPhone = $_POST["txtPhone"];
-                    $txtEmail = $_POST["txtEmail"];
 
-                    try {
+mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
-                        $sql = mysqli_prepare($con, "insert into customerlist (FirstName, LastName, PhoneNumber, Email) values (?,?,?,?)");
-                        mysqli_stmt_bind_param($sql, "sssss", $txtFirstName, $txtLastName, $txtPhone, $txtEmail);
-                        mysqli_stmt_execute($sql);
+if (!empty($_POST["txtFirstName"]) && !empty($_POST["txtLastName"]) &&
+    !empty($_POST["txtPhone"]) && !empty($_POST["txtEmail"]) &&
+    !empty($_POST["txtAddress"]) && !empty($_POST["txtCity"]) &&
+    !empty($_POST["txtState"]) && !empty($_POST["txtZip"]) &&
+    !empty($_POST["txtPassword"])){
 
-if (!empty($_POST["txtAddress"])) {
-    if (!empty($_POST["txtCity"])) {
-        if (!empty($_POST["txtState"])) {
-            if (!empty($_POST["txtZip"])) {
-                $txtAddress = $_POST["txtAddress"];
-                $txtCity = $_POST["txtCity"];
-                $txtState = $_POST["txtState"];
-                $txtZip = $_POST["txtZip"];
+    $txtFirstName = $_POST["txtFirstName"];
+    $txtLastName = $_POST["txtLastName"];
+    $txtPhoneNumber = $_POST["txtPhone"];
+    $txtEmail = $_POST["txtEmail"];
+    $txtAddress = $_POST["txtAddress"];
+    $txtCity = $_POST["txtCity"];
+    $txtState = $_POST["txtState"];
+    $txtZip = $_POST["txtZip"];
+    $txtPassword = $_POST["txtPassword"];
 
-                try {
+    try {
+        $sql = mysqli_prepare($con, "insert into customerlist (FirstName, LastName, PhoneNumber, Email, Address, City, State, Zip, Password) VALUES (?,?,?,?,?,?,?,?,?)");
+        mysqli_stmt_bind_param($sql, "sssssssss", $txtFirstName, $txtLastName, $txtPhoneNumber, $txtEmail, $txtAddress, $txtCity, $txtState, $txtZip, $txtPassword);
+        mysqli_stmt_execute($sql);
 
-                    $sql = mysqli_prepare($con, "insert into customerlist (Address, City, State, Zip) values (?,?,?,?)");
-                    mysqli_stmt_bind_param($sql, "ssss", $txtAddress, $txtCity, $txtState, $txtZip);
-                    mysqli_stmt_execute($sql);
-
-                } catch (mysqli_sql_exception $ex) {
-                    echo $ex;
-                }
-            }
-        }
+    } catch (mysqli_sql_exception $ex) {
+        echo "Error: " . $ex;
     }
 }
-
-
  ?>
 <!doctype html>
 <html lang="en">
