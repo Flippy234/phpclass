@@ -81,9 +81,9 @@
                 $Password = $row['Password'];
 
                 echo "<tr>";
-                echo "<td>$customerID</td>";
-                echo "<td>$FirstName</td>";
-                echo "<td>$LastName</td>";
+                echo "<td><a href='customerupdate.php?id=$customerID'>$customerID</a></td>";
+                echo "<td><a href='customerupdate.php?id=$customerID'>$FirstName</a></td>";
+                echo "<td><a href='customerupdate.php?id=$customerID'>$LastName</a></td>";
                 echo "<td>$Address</td>";
                 echo "<td>$City</td>";
                 echo "<td>$State</td>";

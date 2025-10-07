@@ -5,6 +5,8 @@
         <li><a href="/countdown/">Countdown</a></li>
         <li><a href="/8ball/">Magic 8 Ball</a></li>
         <li><a href="/dice/">Dice Roll</a></li>
-        <li><a href ="#">Other</a></li>
+        <li><a href ="/oop">OOP</a></li>
+        <li><a href ="/movielist">Movie List</a></li>
+        <li><a href ="/customerlist">Customer List</a></li>
     </ul>
 </nav>
