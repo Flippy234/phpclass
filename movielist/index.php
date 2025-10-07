@@ -12,6 +12,10 @@
             table-layout: fixed;
             width: 90%;
         }
+        table{
+            margin-bottom: 50px;
+        }
+
     </style>
     <link rel="stylesheet" type="text/css" href="/css/base.css">
 </head>
@@ -46,8 +50,8 @@
                 $movieRating = $row['movieRating'];
 
                 echo "<tr>";
-                echo "<td>$movieID</td>";
-                echo "<td>$movieTitle</td>";
+                echo "<td><a href='movieupdate.php?id=$movieID'>$movieID</a></td>";
+                echo "<td><a href='movieupdate.php?id=$movieID'>$movieTitle</a></td>";
                 echo "<td>$movieRating</td>";
                 echo "</tr>";
             }
@@ -57,6 +61,7 @@
         ?>
 
     </table>
+    <a href="movieadd.php">Add New Movie</a>
 
 </main>
 <footer>

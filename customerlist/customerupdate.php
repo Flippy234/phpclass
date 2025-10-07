@@ -5,7 +5,7 @@ include '../includes/db.php';
 if (!empty($_POST["txtFirstName"]) && !empty($_POST["txtLastName"]) &&
     !empty($_POST["txtAddress"]) && !empty($_POST["txtCity"]) &&
     !empty($_POST["txtState"]) && !empty($_POST["txtZip"]) &&
-    !empty($_POST["txtPhoneNumber"]) && !empty($_POST["txtEmail"]) &&
+    !empty($_POST["txtPhone"]) && !empty($_POST["txtEmail"]) &&
     !empty($_POST["txtPassword"])){
 
     $txtFirstName = $_POST["txtFirstName"];
@@ -19,16 +19,16 @@ if (!empty($_POST["txtFirstName"]) && !empty($_POST["txtLastName"]) &&
     $txtPassword = $_POST["txtPassword"];
     $txtID = $_POST["txtID"];
 
-    $hashedPassword = password_hash($txtPassword, PASSWORD_DEFAULT);
 
     try {
         $sql = mysqli_prepare($con, "update customerlist set FirstName = ?, LastName = ?, Address = ?, City = ?, State = ?, 
                         Zip = ?, PhoneNumber = ?, Email = ?, Password = ? 
                     where customerID = ?");
-        mysqli_stmt_bind_param($sql, "ssssssssss", $txtFirstName, $txtLastName, $txtAddress, $txtCity, $txtState, $txtZip, $txtPhoneNumber, $txtEmail, $hashedPassword, $txtID);
+        mysqli_stmt_bind_param($sql, "ssssssssss", $txtFirstName, $txtLastName, $txtAddress, $txtCity, $txtState, $txtZip, $txtPhoneNumber, $txtEmail, $txtPassword, $txtID);
         mysqli_stmt_execute($sql);
 
-        header("Location: /phpclass/customerlist/index.php");
+        header("Location:index.php");
+        exit();
 
     } catch (mysqli_sql_exception $ex) {
         echo "Error: " . $ex;
@@ -200,57 +200,57 @@ if(isset($_GET["id"])){
 
                 <label for="txtState">State:</label>
                 <select name="txtState" id="txtState">
-                    <option value="WI">WI</option>
-                    <option value="AL">AL</option>
-                    <option value="AK">AK</option>
-                    <option value="AZ">AZ</option>
-                    <option value="AR">AR</option>
-                    <option value="CA">CA</option>
-                    <option value="CO">CO</option>
-                    <option value="CT">CT</option>
-                    <option value="DE">DE</option>
-                    <option value="DC">DC</option>
-                    <option value="FL">FL</option>
-                    <option value="GA">GA</option>
-                    <option value="HI">HI</option>
-                    <option value="ID">ID</option>
-                    <option value="IL">IL</option>
-                    <option value="IN">IN</option>
-                    <option value="IA">IA</option>
-                    <option value="KS">KS</option>
-                    <option value="KY">KY</option>
-                    <option value="LA">LA</option>
-                    <option value="ME">ME</option>
-                    <option value="MD">MD</option>
-                    <option value="MA">MA</option>
-                    <option value="MI">MI</option>
-                    <option value="MN">MN</option>
-                    <option value="MS">MS</option>
-                    <option value="MO">MO</option>
-                    <option value="MT">MT</option>
-                    <option value="NE">NE</option>
-                    <option value="NV">NV</option>
-                    <option value="NH">NH</option>
-                    <option value="NJ">NJ</option>
-                    <option value="NM">NM</option>
-                    <option value="NY">NY</option>
-                    <option value="NC">NC</option>
-                    <option value="ND">ND</option>
-                    <option value="OH">OH</option>
-                    <option value="OK">OK</option>
-                    <option value="OR">OR</option>
-                    <option value="PA">PA</option>
-                    <option value="RI">RI</option>
-                    <option value="SC">SC</option>
-                    <option value="SD">SD</option>
-                    <option value="TN">TN</option>
-                    <option value="TX">TX</option>
-                    <option value="UT">UT</option>
-                    <option value="VT">VT</option>
-                    <option value="VA">VA</option>
-                    <option value="WA">WA</option>
-                    <option value="WV">WV</option>
-                    <option value="WY">WY</option>
+                    <option value="WI" <?= ($txtState == 'WI') ? 'selected' : ' '?>>WI</option>
+                <option value="AL" <?= ($txtState == 'AL') ? 'selected' : ' '?>>AL</option>
+                <option value="AK" <?= ($txtState == 'AK') ? 'selected' : ' '?>>AK</option>
+                <option value="AZ" <?= ($txtState == 'AZ') ? 'selected' : ' '?>>AZ</option>
+                <option value="AR" <?= ($txtState == 'AR') ? 'selected' : ' '?>>AR</option>
+                <option value="CA" <?= ($txtState == 'CA') ? 'selected' : ' '?>>CA</option>
+                <option value="CO" <?= ($txtState == 'CO') ? 'selected' : ' '?>>CO</option>
+                <option value="CT" <?= ($txtState == 'CT') ? 'selected' : ' '?>>CT</option>
+                <option value="DE" <?= ($txtState == 'DE') ? 'selected' : ' '?>>DE</option>
+                <option value="DC" <?= ($txtState == 'DC') ? 'selected' : ' '?>>DC</option>
+                <option value="FL" <?= ($txtState == 'FL') ? 'selected' : ' '?>>FL</option>
+                <option value="GA" <?= ($txtState == 'GA') ? 'selected' : ' '?>>GA</option>
+                <option value="HI" <?= ($txtState == 'HI') ? 'selected' : ' '?>>HI</option>
+                <option value="ID" <?= ($txtState == 'ID') ? 'selected' : ' '?>>ID</option>
+                <option value="IL" <?= ($txtState == 'IL') ? 'selected' : ' '?>>IL</option>
+                <option value="IN" <?= ($txtState == 'IN') ? 'selected' : ' '?>>IN</option>
+                <option value="IA" <?= ($txtState == 'IA') ? 'selected' : ' '?>>IA</option>
+                <option value="KS" <?= ($txtState == 'KS') ? 'selected' : ' '?>>KS</option>
+                <option value="KY" <?= ($txtState == 'KY') ? 'selected' : ' '?>>KY</option>
+                <option value="LA" <?= ($txtState == 'LA') ? 'selected' : ' '?>>LA</option>
+                <option value="ME" <?= ($txtState == 'ME') ? 'selected' : ' '?>>ME</option>
+                <option value="MD" <?= ($txtState == 'MD') ? 'selected' : ' '?>>MD</option>
+                <option value="MA" <?= ($txtState == 'MA') ? 'selected' : ' '?>>MA</option>
+                <option value="MI" <?= ($txtState == 'MI') ? 'selected' : ' '?>>MI</option>
+                <option value="MN" <?= ($txtState == 'MN') ? 'selected' : ' '?>>MN</option>
+                <option value="MS" <?= ($txtState == 'MS') ? 'selected' : ' '?>>MS</option>
+                <option value="MO" <?= ($txtState == 'MO') ? 'selected' : ' '?>>MO</option>
+                <option value="MT" <?= ($txtState == 'MT') ? 'selected' : ' '?>>MT</option>
+                <option value="NE" <?= ($txtState == 'NE') ? 'selected' : ' '?>>NE</option>
+                <option value="NV" <?= ($txtState == 'NV') ? 'selected' : ' '?>>NV</option>
+                <option value="NH" <?= ($txtState == 'NH') ? 'selected' : ' '?>>NH</option>
+                <option value="NJ" <?= ($txtState == 'NJ') ? 'selected' : ' '?>>NJ</option>
+                <option value="NM" <?= ($txtState == 'NM') ? 'selected' : ' '?>>NM</option>
+                <option value="NY" <?= ($txtState == 'NY') ? 'selected' : ' '?>>NY</option>
+                <option value="NC" <?= ($txtState == 'NC') ? 'selected' : ' '?>>NC</option>
+                <option value="ND" <?= ($txtState == 'ND') ? 'selected' : ' '?>>ND</option>
+                <option value="OH" <?= ($txtState == 'OH') ? 'selected' : ' '?>>OH</option>
+                <option value="OK" <?= ($txtState == 'OK') ? 'selected' : ' '?>>OK</option>
+                <option value="OR" <?= ($txtState == 'OR') ? 'selected' : ' '?>>OR</option>
+                <option value="PA" <?= ($txtState == 'PA') ? 'selected' : ' '?>>PA</option>
+                <option value="RI" <?= ($txtState == 'RI') ? 'selected' : ' '?>>RI</option>
+                <option value="SC" <?= ($txtState == 'SC') ? 'selected' : ' '?>>SC</option>
+                <option value="SD" <?= ($txtState == 'SD') ? 'selected' : ' '?>>SD</option>
+                <option value="TN" <?= ($txtState == 'TN') ? 'selected' : ' '?>>TN</option>
+                <option value="TX" <?= ($txtState == 'TX') ? 'selected' : ' '?>>TX</option>
+                <option value="UT" <?= ($txtState == 'UT') ? 'selected' : ' '?>>UT</option>
+                <option value="VT" <?= ($txtState == 'VT') ? 'selected' : ' '?>>VT</option>
+                <option value="VA" <?= ($txtState == 'VA') ? 'selected' : ' '?>>VA</option>
+                <option value="WA" <?= ($txtState == 'WA') ? 'selected' : ' '?>>WA</option>
+                <option value="WV" <?= ($txtState == 'WV') ? 'selected' : ' '?>>WV</option>
+                <option value="WY" <?= ($txtState == 'WY') ? 'selected' : ' '?>>WY</option>
                 </select>
             </div>
         </div>
