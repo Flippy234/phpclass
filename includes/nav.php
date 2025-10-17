@@ -8,5 +8,6 @@
         <li><a href ="/oop">OOP</a></li>
         <li><a href ="/movielist">Movie List</a></li>
         <li><a href ="/customerlist">Customer List</a></li>
+        <li><a href ="/login/">Admin Login</a></li>
     </ul>
 </nav>

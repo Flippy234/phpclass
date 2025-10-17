@@ -1,51 +1,51 @@
 <?php
 session_start();
+if(isset($_POST["txtQuestion"]))
+{
+    $question = $_POST["txtQuestion"];
+} else{
+    $question = "";
+}
+
+if(isset($_SESSION["PrevQuest"])){
+    $PrevQuest = $_SESSION["PrevQuest"];
+}else{
+    $PrevQuest = "";
+}
+
+if($question == ""){
+    $answer = "Ask me a question";
+}elseif(substr($question, -1)!="?"){
+    $answer = "Ask me a question with a question mark????????????????";
+}elseif($question==$PrevQuest){
+    $answer = "Ask me a NEW question!";
+}else{
+$responses = array();
+$responses[0] = "Ask again later";
+$responses[1] = "Yes";
+$responses[2] = "No";
+$responses[3] = "It Appears to be so";
+$responses[4] = "Reply is hazy, please try again";
+$responses[5] = "Yes, definitely";
+$responses[6] = "What is it you really want to know?";
+$responses[7] = "Without a doubt";
+$responses[8] = "Most Likely";
+$responses[9] = "My sources say no";
+$responses[10] = "Concentrate and try again";
+$responses[11] = "Don't count on it";
+$responses[12] = "Very doubtful";
+$responses[13] = "Signs point to yes";
+$responses[14] = "Outlook not so good";
 
 
 
-    if(isset($_POST["txtQuestion"]))
-    {
-        $question = $_POST["txtQuestion"];
-    } else{
-        $question = "";
-    }
+$iResponse = mt_rand(0,14);
 
-    if(isset($_SESSION["PrevQuest"])){
-        $PrevQuest = $_SESSION["PrevQuest"];
-    }else{
-        $PrevQuest = "";
-    }
-
-    if($question == ""){
-        $answer = "Ask me a question";
-    }elseif(substr($question, -1)!="?"){
-        $answer = "Ask me a question with a question mark????????????????";
-        }elseif($question==$PrevQuest){
-        $answer = "Ask me a NEW question!";
-    }else{
-        $responses = array();
-        $responses[0] = "Ask again later";
-        $responses[1] = "Yes";
-        $responses[2] = "No";
-        $responses[3] = "It Appears to be so";
-        $responses[4] = "Reply is hazy, please try again";
-        $responses[5] = "Yes, definitely";
-        $responses[6] = "What is it you really want to know?";
-        $responses[7] = "Without a doubt";
-        $responses[8] = "Most Likely";
-        $responses[9] = "My sources say no";
-        $responses[10] = "Concentrate and try again";
-        $responses[11] = "Don't count on it";
-        $responses[12] = "Very doubtful";
-        $responses[13] = "Signs point to yes";
-        $responses[14] = "Outlook not so good";
+$answer = $responses[$iResponse];
+$_SESSION["PrevQuest"] = $question;
 
 
 
-        $iResponse = mt_rand(0,14);
-
-        $answer = $responses[$iResponse];
-        $_SESSION["PrevQuest"] = $question;
     }
 
 //  $aar = array("fName" => "Tyler", "lName" => "Hanson");
@@ -83,10 +83,10 @@ session_start();
     <?php include '../includes/nav.php'; ?>
 </nav>
 <main>
-        <h1>The Magic 8 Ball</h1>
+    <h1>The Magic 8 Ball</h1>
     <br />
     <div class="marque-container">
-    <p class="marquee-text"><?=$answer?></p>
+        <p class="marquee-text"><?=$answer?></p>
     </div>
     <br>
     <form method="post">
