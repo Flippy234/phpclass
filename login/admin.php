@@ -59,6 +59,8 @@ if(isset($_POST["btnSubmit"])){
         }
     } else {
         $err = "Email is required";
+    }
+    if ($err == "") {
 
         $memberKey="xxxxxxxxx";
 
@@ -162,26 +164,19 @@ if(isset($_POST["btnSubmit"])){
                     try{
                         include '../includes/db.php';
 
-                        $rs = mysqli_query($con, "Select * from role order by roleID");
+                        $rs = mysqli_query($con, "Select * from role WHERE roleID NOT IN (1, 2, 3) order by roleID");
 
                         while ($row = mysqli_fetch_array($rs)){
 
                             $roleID = $row['roleID'];
                             $roleValue= $row['roleValue'];
 
-                            echo "<tr>";
-                            echo "<td><a href='admin.php?id=$roleID'>$roleID</a></td>";
-                            echo "<td><a href='admin.php?id=$roleID'>$roleValue</a></td>";
-                            echo "<td>$roleValue</td>";
-                            echo "</tr>";
+                            echo "<option value='$roleID'>$roleValue</option>";
                         }
                     }catch (mysqli_sql_exception $ex){
                         echo $ex;
                     }
                     ?>
-
-                    <option value="<?php echo $row['roleID']; ?>">
-                        <?php echo $row['roleValue']; ?> </option>
                 </select>
             </div>
             <div class="item10">Email</div>
