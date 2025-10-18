@@ -159,6 +159,7 @@ if(isset($_POST["btnSubmit"])){
                     <option value="1">Admin</option>
                     <option value="2">Operator</option>
                     <option value="3">Member</option>
+                    // input validation
                     <?php
 
                     try{
