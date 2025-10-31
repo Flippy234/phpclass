@@ -1,4 +1,8 @@
-<a href="index.php">Logout</a>
+<?php
+    if(isset($_SESSION["roleID"])){
+        header("Location: index.php");
+    }
+?>
 <!doctype html>
 <html lang="en">
 <head>
@@ -18,6 +22,8 @@
 </nav>
 <main>
     <h3>Member Page</h3>
+
+    <a href="index.php">Logout</a>
 </main>
 <footer>
     <?php include '../includes/footer.php'; ?>

@@ -1,4 +1,5 @@
 <?php
+session_start();
 
 include '../includes/db.php';
 
@@ -24,7 +25,7 @@ if (!empty($_POST["txtFirstName"]) && !empty($_POST["txtLastName"]) &&
         $sql = mysqli_prepare($con, "update customerlist set FirstName = ?, LastName = ?, Address = ?, City = ?, State = ?, 
                         Zip = ?, PhoneNumber = ?, Email = ?, Password = ? 
                     where customerID = ?");
-        mysqli_stmt_bind_param($sql, "ssssssssss", $txtFirstName, $txtLastName, $txtAddress, $txtCity, $txtState, $txtZip, $txtPhoneNumber, $txtEmail, $txtPassword, $txtID);
+        mysqli_stmt_bind_param($sql, "ssssssssss", $txtFirstName, $txtLastName, $txtAddress, $txtCity, $txtState, $txtZip, $txtPhoneNumber, $txtEmail, $hashedPWD, $txtID);
         mysqli_stmt_execute($sql);
 
         header("Location:index.php");
