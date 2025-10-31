@@ -22,22 +22,17 @@ if (!empty($_POST["txtFirstName"]) && !empty($_POST["txtLastName"]) &&
     $txtZip = $_POST["txtZip"];
     $txtPassword = $_POST["txtPassword"];
 
-    $CustomerKey = sprintf('%04X%04X%04X%04X%04X%04X%04X%04X', mt_rand(0, 65535), mt_rand(0, 65535), mt_rand(0, 65535), mt_rand(16384, 20479), mt_rand(32768, 49151), mt_rand(0, 65535), mt_rand(0, 65535), mt_rand(0, 65535));
+    $customerID = sprintf('%04X%04X%04X%04X%04X%04X%04X%04X', mt_rand(0, 65535), mt_rand(0, 65535), mt_rand(0, 65535), mt_rand(16384, 20479), mt_rand(32768, 49151), mt_rand(0, 65535), mt_rand(0, 65535), mt_rand(0, 65535));
 
-    $hashedPWD = md5($txtPassword . $CustomerKey);
-
-    $sql = mysqli_prepare($con, "Select CustomerKey, customerID from customerlist where Password = ?");
-        mysqli_stmt_bind_param($sql, "s",$hashedPWD);
-        mysqli_stmt_execute($sql);
-        $result = mysqli_stmt_get_result($sql);
-        $row = mysqli_fetch_array($result);
+    $hashedPWD = md5($txtPassword . $customerID);
 
     try {
-        $sql = mysqli_prepare($con, "insert into customerlist (FirstName, LastName, PhoneNumber, Email, Address, City, State, Zip, Password, CustomerKey) VALUES (?,?,?,?,?,?,?,?,?,?)");
-        mysqli_stmt_bind_param($sql, "sssssssss", $txtFirstName, $txtLastName, $txtPhoneNumber, $txtEmail, $txtAddress, $txtCity, $txtState, $txtZip, $hashedPWD, $CustomerKey);
+        $sql = mysqli_prepare($con, "insert into customerlist (FirstName, LastName, PhoneNumber, Email, Address, City, State, Zip, Password, customerID) VALUES (?,?,?,?,?,?,?,?,?,?)");
+        mysqli_stmt_bind_param($sql, "sssssssssi", $txtFirstName, $txtLastName, $txtPhoneNumber, $txtEmail, $txtAddress, $txtCity, $txtState, $txtZip, $hashedPWD, $customerID);
         mysqli_stmt_execute($sql);
 
         header("Location:index.php");
+        exit();
 
     } catch (mysqli_sql_exception $ex) {
         echo "Error: " . $ex;

@@ -6,8 +6,7 @@ include '../includes/db.php';
 if (!empty($_POST["txtFirstName"]) && !empty($_POST["txtLastName"]) &&
     !empty($_POST["txtAddress"]) && !empty($_POST["txtCity"]) &&
     !empty($_POST["txtState"]) && !empty($_POST["txtZip"]) &&
-    !empty($_POST["txtPhone"]) && !empty($_POST["txtEmail"]) &&
-    !empty($_POST["txtPassword"])){
+    !empty($_POST["txtPhone"]) && !empty($_POST["txtEmail"])){
 
     $txtFirstName = $_POST["txtFirstName"];
     $txtLastName = $_POST["txtLastName"];
@@ -17,30 +16,22 @@ if (!empty($_POST["txtFirstName"]) && !empty($_POST["txtLastName"]) &&
     $txtCity = $_POST["txtCity"];
     $txtState = $_POST["txtState"];
     $txtZip = $_POST["txtZip"];
-    $txtPassword = $_POST["txtPassword"];
     $txtID = $_POST["txtID"];
 
     try {
-        if (!empty(_POST["txtPassword"])) {
+        if (!empty($_POST["txtPassword"])) {
             $txtPassword = $_POST["txtPassword"];
 
+            $customerID = sprintf('%04X%04X%04X%04X%04X%04X%04X%04X', mt_rand(0, 65535), mt_rand(0, 65535), mt_rand(0, 65535), mt_rand(16384, 20479), mt_rand(32768, 49151), mt_rand(0, 65535), mt_rand(0, 65535), mt_rand(0, 65535));
 
-            $sql = mysqli_prepare($con, "Select CustomerKey FROM customerlist WHERE = ?");
-            mysqli_stmt_bind_param($sql, "i",$txtID);
-            mysqli_stmt_execute($sql);
-            $result = mysqli_stmt_get_result($sql);
-            $row = mysqli_fetch_array($result);
-            $CustomerKey = $row["CustomerKey"];
+            $hashedPWD = md5($txtPassword . $customerID);
 
-            $hashedPWD = md5($txtPassword . $CustomerKey);
-
-    try {
-        $sql = mysqli_prepare($con, "update customerlist set FirstName = ?, LastName = ?, Address = ?, City = ?, State = ?, 
+            $sql = mysqli_prepare($con, "update customerlist set FirstName = ?, LastName = ?, Address = ?, City = ?, State = ?, 
                         Zip = ?, PhoneNumber = ?, Email = ?, Password = ? 
                     where customerID = ?");
-        mysqli_stmt_bind_param($sql, "sssssssssi", $txtFirstName, $txtLastName, $txtAddress, $txtCity, $txtState, $txtZip, $txtPhoneNumber, $txtEmail, $hashedPWD, $txtID);
-        mysqli_stmt_execute($sql);
-
+            mysqli_stmt_bind_param($sql, "sssssssssi", $txtFirstName, $txtLastName, $txtAddress, $txtCity, $txtState, $txtZip, $txtPhoneNumber, $txtEmail, $hashedPWD, $txtID);
+            mysqli_stmt_execute($sql);
+        }
         header("Location:index.php");
         exit();
 
@@ -58,11 +49,12 @@ if(isset($_GET["id"])){
     include '../includes/db.php';
 
     $sql = mysqli_prepare($con, "Select * from customerlist where customerID = ?");
-    mysqli_stmt_bind_param($sql, "s",$id);
+    mysqli_stmt_bind_param($sql, "i",$id);
     mysqli_stmt_execute($sql);
     $result = mysqli_stmt_get_result($sql);
     $row = mysqli_fetch_array($result);
 
+    if($row){
     $txtFirstName = $row["FirstName"];
     $txtLastName = $row["LastName"];
     $txtAddress = $row["Address"];
@@ -72,11 +64,10 @@ if(isset($_GET["id"])){
     $txtPhoneNumber = $row["PhoneNumber"];
     $txtEmail = $row["Email"];
     $txtPassword = $row["Password"];
-
 }else{
     header("Location:index.php");
+    exit();
 }
-
  ?>
 <!doctype html>
 <html lang="en">
