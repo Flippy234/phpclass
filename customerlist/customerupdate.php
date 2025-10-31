@@ -20,12 +20,25 @@ if (!empty($_POST["txtFirstName"]) && !empty($_POST["txtLastName"]) &&
     $txtPassword = $_POST["txtPassword"];
     $txtID = $_POST["txtID"];
 
+    try {
+        if (!empty(_POST["txtPassword"])) {
+            $txtPassword = $_POST["txtPassword"];
+
+
+            $sql = mysqli_prepare($con, "Select CustomerKey FROM customerlist WHERE = ?");
+            mysqli_stmt_bind_param($sql, "i",$txtID);
+            mysqli_stmt_execute($sql);
+            $result = mysqli_stmt_get_result($sql);
+            $row = mysqli_fetch_array($result);
+            $CustomerKey = $row["CustomerKey"];
+
+            $hashedPWD = md5($txtPassword . $CustomerKey);
 
     try {
         $sql = mysqli_prepare($con, "update customerlist set FirstName = ?, LastName = ?, Address = ?, City = ?, State = ?, 
                         Zip = ?, PhoneNumber = ?, Email = ?, Password = ? 
                     where customerID = ?");
-        mysqli_stmt_bind_param($sql, "ssssssssss", $txtFirstName, $txtLastName, $txtAddress, $txtCity, $txtState, $txtZip, $txtPhoneNumber, $txtEmail, $hashedPWD, $txtID);
+        mysqli_stmt_bind_param($sql, "sssssssssi", $txtFirstName, $txtLastName, $txtAddress, $txtCity, $txtState, $txtZip, $txtPhoneNumber, $txtEmail, $hashedPWD, $txtID);
         mysqli_stmt_execute($sql);
 
         header("Location:index.php");
@@ -59,7 +72,6 @@ if(isset($_GET["id"])){
     $txtPhoneNumber = $row["PhoneNumber"];
     $txtEmail = $row["Email"];
     $txtPassword = $row["Password"];
-
 
 }else{
     header("Location:index.php");

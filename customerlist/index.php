@@ -78,8 +78,7 @@
                 $Zip = $row['Zip'];
                 $PhoneNumber = $row['PhoneNumber'];
                 $Email = $row['Email'];
-//                $Password = $row['Password'];
-                $hashedPWD = $row['Password'];
+                $Password = $row['Password'];
 
                 echo "<tr>";
                 echo "<td><a href='customerupdate.php?id=$customerID'>$customerID</a></td>";
@@ -91,8 +90,7 @@
                 echo "<td>$Zip</td>";
                 echo "<td>$PhoneNumber</td>";
                 echo "<td>$Email</td>";
-//                echo "<td>$Password</td>";
-                echo "<td>$hashedPWD</td>";
+                echo "<td>$Password</td>";
                 echo "</tr>";
             }
         }catch (mysqli_sql_exception $ex){
