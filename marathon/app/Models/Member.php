@@ -46,6 +46,12 @@ class Member extends Model
 
         $sql = "Insert into memberLogin (memberEmail, memberPassword, memberName, memberKey, roleID) VALUES (?, ?, ?, ?, ?)";
         $db->query($sql, [$email, $passwd, $fullName, $memberKey, $roleID,]);
+        if ($db->affectedRows() > 0) {
+            return true;
+        } else {
+            return false;
+        }
     }
+}
 
 
