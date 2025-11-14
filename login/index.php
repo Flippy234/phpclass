@@ -27,8 +27,10 @@
                     $_SESSION["UID"] = $row["memberID"];
                     if($row["roleID"]==1){
                         header("Location: admin.php");
+                        exit();
                     }else{
                         header("Location: member.php");
+                        exit();
                     }
                 }else{
                     $msg = "Sorry Wrong Username or Password";

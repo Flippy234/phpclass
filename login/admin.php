@@ -10,6 +10,7 @@ $MemberKey = sprintf('%04X%04X%04X%04X%04X%04X%04X%04X', mt_rand(0, 65535), mt_r
 $err="";
 if($_SESSION["roleID"]!=1){
     header("Location: index.php");
+    exit();
 }
 
 if(isset($_POST["btnSubmit"])){
