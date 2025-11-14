@@ -162,16 +162,13 @@ if(isset($_POST["btnSubmit"])){
             <div class="item8">Role</div>
             <div class="item9">
                 <select name="txtRole" id="txtRole">
-                    <option value="1">Admin</option>
-                    <option value="2">Operator</option>
-                    <option value="3">Member</option>
-                    // input validation
+<!--                    input validation-->
                     <?php
 
                     try{
                         include '../includes/db.php';
 
-                        $rs = mysqli_query($con, "Select * from role WHERE roleID NOT IN (1, 2, 3) order by roleID");
+                        $rs = mysqli_query($con, "Select * From role Order By roleID");
 
                         while ($row = mysqli_fetch_array($rs)){
 
