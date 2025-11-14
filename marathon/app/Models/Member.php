@@ -29,4 +29,23 @@ class Member extends Model
             return false;
         }
     }
-}
+
+    public function create_user($email, $passwd, $fullName, $roleID = 2)
+    {
+        $db = db_connect();
+        $sql = "SELECT memberID from MemberLogin where memberemail = ? and roleID = 2";
+        $query = $db->query($sql, [$email]);
+        $row = $query->getFirstRow();
+
+        if ($row != null) {
+            return false;
+        }
+
+        $memberKey = sprintf('%04X%04X%04X%04X%04X%04X%04X%04X', mt_rand(0, 65535), mt_rand(0, 65535), mt_rand(0, 65535), mt_rand(16384, 20479), mt_rand(32768, 49151), mt_rand(0, 65535), mt_rand(0, 65535), mt_rand(0, 65535));
+        $passwd = md5($passwd . $memberKey);
+
+        $sql = "Insert into memberLogin (memberEmail, memberPassword, memberName, memberKey, roleID) VALUES (?, ?, ?, ?, ?)";
+        $db->query($sql, [$email, $passwd, $fullName, $memberKey, $roleID,]);
+    }
+
+
