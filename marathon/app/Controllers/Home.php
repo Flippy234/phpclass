@@ -48,7 +48,7 @@ class Home extends BaseController
         $rules = [
             'username' => 'required',
             'password' => 'required',
-            'confirm_password' => 'required|matches[password]',
+            'password2' => 'required|matches[password]',
             'email' => 'required|valid_email|'
         ];
 //git
@@ -61,6 +61,7 @@ class Home extends BaseController
             if ($Member->create_user(
                 $this->request->getPost('username'),
                 $this->request->getPost('password'),
+                $this->request->getPost('password2'),
                 $this->request->getPost('email'),
                 2
             )) {
