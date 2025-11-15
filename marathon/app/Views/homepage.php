@@ -144,6 +144,9 @@
                     if($validation->hasError('password')) {
                         echo $validation->getError('password') . "<br />";
                     }
+                    if($validation->hasError('password2')) {
+                        echo $validation->getError('password2') . "<br />";
+                    }
                     if($validation->hasError('email')){
                         echo $validation->getError('email') . "<br />";
                     }
