@@ -46,12 +46,12 @@ class Home extends BaseController
     public function create(): string
     {
         $rules = [
-            'fullName' => 'required',
+            'username' => 'required',
             'password' => 'required',
             'confirm_password' => 'required|matches[password]',
-            'email' => 'required|valid_email|is_unique[memberLogin.memberemail]'
+            'email' => 'required|valid_email|'
         ];
-
+//git
         if (!$this->validate($rules)) {
             $data = array('load_error' => 'true');
             helper('form');
@@ -59,9 +59,9 @@ class Home extends BaseController
         } else {
             $Member = new Member();
             if ($Member->create_user(
-                $this->request->getPost('email'),
+                $this->request->getPost('username'),
                 $this->request->getPost('password'),
-                $this->request->getPost('fullName'),
+                $this->request->getPost('email'),
                 2
             )) {
                 return view('admin_page');
