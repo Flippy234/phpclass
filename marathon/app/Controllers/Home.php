@@ -51,7 +51,7 @@ class Home extends BaseController
             'confirm_password' => 'required|matches[password]',
             'email' => 'required|valid_email|'
         ];
-
+//
         if (!$this->validate($rules)) {
             $data = array('load_error' => 'true');
             helper('form');
