@@ -46,10 +46,10 @@ class Home extends BaseController
     public function create(): string
     {
         $rules = [
-            'username' => 'required',
+            'username' => 'required|is_unique[memberLogin.memberName]',
             'password' => 'required',
             'password2' => 'required|matches[password]',
-            'email' => 'required|valid_email|'
+            'email' => 'required|valid_email|is_unique[memberLogin.memberEmail]'
         ];
 //git
         if (!$this->validate($rules)) {
