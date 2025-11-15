@@ -24,7 +24,6 @@ class Member extends Model
             }else{
                 return false;
             }
-
         }else{
             return false;
         }
@@ -33,7 +32,8 @@ class Member extends Model
     public function create_user($email, $passwd, $fullName, $roleID = 2)
     {
         $db = db_connect();
-        $sql = "SELECT memberID from MemberLogin where memberemail = ? and roleID = 2";
+
+        $sql = "SELECT memberID from MemberLogin where memberemail = ?";
         $query = $db->query($sql, [$email]);
         $row = $query->getFirstRow();
 
@@ -46,6 +46,7 @@ class Member extends Model
 
         $sql = "Insert into memberLogin (memberEmail, memberPassword, memberName, memberKey, roleID) VALUES (?, ?, ?, ?, ?)";
         $db->query($sql, [$email, $passwd, $fullName, $memberKey, $roleID,]);
+
         if ($db->affectedRows() > 0) {
             return true;
         } else {

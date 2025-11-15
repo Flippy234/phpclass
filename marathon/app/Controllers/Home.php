@@ -49,7 +49,7 @@ class Home extends BaseController
             'fullName' => 'required',
             'password' => 'required',
             'confirm_password' => 'required|matches[password]',
-            'email' => 'required|valid_email'
+            'email' => 'required|valid_email|is_unique[memberLogin.memberemail]'
         ];
 
         if (!$this->validate($rules)) {
@@ -59,17 +59,17 @@ class Home extends BaseController
         } else {
             $Member = new Member();
             if ($Member->create_user(
-                $this->request->getPost('fullName'),
+                $this->request->getPost('email'),
                 $this->request->getPost('password'),
-                $this->request->getPost('confirm_password'),
-                $this->request->getPost('email')
+                $this->request->getPost('fullName'),
+                2
             )) {
                 return view('admin_page');
             } else {
                 // Fail
                 $data = array(
                     'load_error' => 'true',
-                    'error_message' => 'Invalid username or password');
+                    'error_message' => 'Account cannot be created, please try again.');
                 helper('form');
                 return view('homepage', $data);
             }
