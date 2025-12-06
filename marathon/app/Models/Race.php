@@ -55,7 +55,7 @@ class race extends Model
             return false;
         }
     }
-
+//
     public function delete_race($id)
     {
         try {
