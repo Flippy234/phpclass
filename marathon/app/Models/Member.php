@@ -6,11 +6,28 @@ use CodeIgniter\Model;
 
 class Member extends Model
 {
+    public function has_access($raceID, $memberKey)
+    {
+        try {
+            $db = db_connect();
+            $sql = "Select R.raceID from race R inner join member_race MR on R.raceID = MR.raceID inner join memberLogin ML on MR.memberID = ML.memberID where ML.memberKey = ? and MR.roleID = '2' and MR.raceID = ?;";
+            $query = $db->query($sql, [$memberKey, $raceID]);
+            $row = $query->getFirstRow();
+
+            if($row==null){
+                return false;
+            }else{
+                return true;
+            }
+        }catch (Exception $ex){
+            return false;
+        }
+    }
 
     public function user_login($email, $passwd)
     {
         $db = db_connect();
-        $sql = "Select memberPassword, memberKey, roleID, memberID from memberLogin where memberemail = ? and roleID = 2";
+        $sql = "Select * from memberLogin where memberemail = ? and roleID = 2";
         $query = $db->query($sql,[$email]);
         $row = $query->getFirstRow();
 
@@ -24,7 +41,9 @@ class Member extends Model
                 $this->session->start();
 
                 $this->session->set("roleID",$row->roleID);
-                $this->session->set("UID",$row->memberID);
+                $this->session->set("memberKey",$row->memberKey);
+                $this->session->set("memberName",$row->memberName);
+                $this->session->set("memberID",$row->memberID);
 
                 return true;
             }else{

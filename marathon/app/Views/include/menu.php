@@ -8,7 +8,7 @@
                 }
                 ?>
         >
-            <a href="admin"><i class="fa fa-fw fa-dashboard"></i> Dashboard</a>
+            <a href="/marathon/public/admin"><i class="fa fa-fw fa-dashboard"></i> Dashboard</a>
         </li>
         <li
                 <?php
@@ -17,7 +17,7 @@
                 }
                 ?>
         >
-            <a href="marathon"><i class="fa fa-fw fa-bar-chart-o"></i> Manage Marathons</a>
+            <a href="/marathon/public/marathon"><i class="fa fa-fw fa-bar-chart-o"></i> Manage Marathons</a>
         </li>
         <li
                 <?php
@@ -35,7 +35,7 @@
                 }
                 ?>
         >
-            <a href="runners"><i class="fa fa-fw fa-edit"></i> Manage Runners</a>
+            <a href="/marathon/public/runners"><i class="fa fa-fw fa-edit"></i> Manage Runners</a>
         </li>
         <li
                 <?php
@@ -44,7 +44,7 @@
                 }
                 ?>
         >
-            <a href="registration"><i class="fa fa-fw fa-desktop"></i> Registration Form</a>
+            <a href="/marathon/public/registration"><i class="fa fa-fw fa-desktop"></i> Registration Form</a>
         </li>
     </ul>
 </div>

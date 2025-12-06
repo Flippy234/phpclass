@@ -9,7 +9,7 @@
     <meta name="description" content="">
     <meta name="author" content="">
 
-    <title>Marathon Admin - Add Marathon</title>
+    <title>Marathon Master - Add Marathon</title>
 
     <!-- Bootstrap Core CSS -->
     <link href="css/bootstrap.min.css" rel="stylesheet">
@@ -55,26 +55,26 @@
             </div>
             <!-- /.row -->
 
-            <form role="form">
+            <form role="form" method="post" action="/marathon/public/add_race">
 
                 <div class="form-group">
                     <label>Race Name</label>
-                    <input class="form-control">
+                    <input name="race_name" id="race_name" type="text" class="form-control">
                 </div>
 
                 <div class="form-group">
                     <label>Race Location</label>
-                    <input class="form-control">
+                    <input name="race_location" id="race_location" type="text" class="form-control">
                 </div>
 
                 <div class="form-group">
                     <label>Race Description</label>
-                    <input class="form-control">
+                    <textarea name="race_description" id="race_description" type="text" class="form-control" rows="3"></textarea>
                 </div>
 
                 <div class="form-group">
                     <label>Race Date</label>
-                    <input class="form-control">
+                    <input name="race_date" id="race_date" type="datetime-local" class="form-control">
                 </div>
 
                 <button type="submit" class="btn btn-default">Submit Button</button>
