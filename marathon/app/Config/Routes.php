@@ -32,3 +32,12 @@ $routes->post('/edit_race', 'Admin::edit_race');
 
 // logout
 $routes->get('/logout', 'Admin::logout');
+
+
+
+//Public API
+$routes->get('/api/get_races/(:any)', 'Api::get_races/$1');
+$routes->get('/api/get_runners/(:any)/(:any)', 'Api::get_runners/$1/$2');
+$routes->post('/api/runner', 'Api::add_runner');
+//$routes->put('/api/runner', 'Api::update_runner');
+$routes->delete('/api/runner', 'Api::delete_runner');
